@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Based Renewable & Sustainable Energy Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span>EcoAI<span class="logo-accent">Energy</span></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#weather">Weather AI</a></li>
+        <li><a href="#solar">Solar AI</a></li>
+        <li><a href="#recommendations">Smart Tips</a></li>
+        <li><a href="#calculator">Bill Calc</a></li>
+        <li><a href="#carbon">Carbon</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HOME HERO -->
+  <section id="home" class="hero">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">🌱 AI-Powered · Green Future</div>
+      <h1>Renewable Energy<br /><span class="accent-text">Managed by AI</span></h1>
+      <p class="hero-sub">A college-level simulation platform demonstrating how artificial intelligence optimises solar prediction, weather detection, and smart energy usage for a sustainable Tamil Nadu.</p>
+      <div class="hero-actions">
+        <a href="#about" class="btn-primary">Explore System</a>
+        <a href="#solar" class="btn-ghost">View Solar AI →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="87">0</span><span>%</span><small>Solar Efficiency</small></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="4200">0</span><span>+</span><small>kWh Saved/day</small></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="62">0</span><span>%</span><small>Carbon Reduced</small></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">scroll ↓</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section light-section">
+    <div class="container">
+      <div class="section-label">01 — About</div>
+      <h2 class="section-title">What is Renewable &amp;<br />Sustainable Energy?</h2>
+      <p class="section-intro">Renewable energy comes from natural sources that replenish faster than they are consumed. Combining it with AI makes management smarter, greener, and more efficient.</p>
+
+      <div class="cards-grid">
+        <div class="card card-glow" data-delay="0">
+          <div class="card-icon">☀️</div>
+          <h3>Solar Energy</h3>
+          <p>Photovoltaic cells convert sunlight into electricity with zero emissions. Tamil Nadu receives avg. 5.5 kWh/m² of solar radiation daily — among India's highest.</p>
+          <div class="card-tag">Renewable</div>
+        </div>
+        <div class="card card-glow" data-delay="100">
+          <div class="card-icon">💨</div>
+          <h3>Wind Energy</h3>
+          <p>Wind turbines harness kinetic energy. Tamil Nadu is India's top wind energy producer with over 9,500 MW installed capacity across districts like Tirunelveli and Coimbatore.</p>
+          <div class="card-tag">Renewable</div>
+        </div>
+        <div class="card card-glow" data-delay="200">
+          <div class="card-icon">💧</div>
+          <h3>Hydropower</h3>
+          <p>Flowing water spins turbines to generate electricity. Small-scale hydro stations supplement Tamil Nadu's grid, especially during the northeast monsoon season.</p>
+          <div class="card-tag">Sustainable</div>
+        </div>
+        <div class="card card-glow" data-delay="300">
+          <div class="card-icon">🤖</div>
+          <h3>AI Management</h3>
+          <p>Machine learning forecasts demand, predicts solar output, detects anomalies, and automatically reroutes energy — cutting waste by up to 30% compared to manual systems.</p>
+          <div class="card-tag">Technology</div>
+        </div>
+        <div class="card card-glow" data-delay="400">
+          <div class="card-icon">🔋</div>
+          <h3>Smart Storage</h3>
+          <p>AI-managed battery systems store surplus daytime solar energy and dispatch it during peak evening hours, reducing grid dependency and stabilising voltage.</p>
+          <div class="card-tag">Innovation</div>
+        </div>
+        <div class="card card-glow" data-delay="500">
+          <div class="card-icon">🌡️</div>
+          <h3>Thermal Solar</h3>
+          <p>Solar thermal collectors heat water and drive turbines. Integrated AI control systems dynamically adjust collector angles for maximum heat capture throughout the day.</p>
+          <div class="card-tag">Sustainable</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI WEATHER DETECTION -->
+  <section id="weather" class="section dark-section">
+    <div class="container">
+      <div class="section-label accent">02 — Weather AI</div>
+      <h2 class="section-title light">AI Weather Detection<br /><span class="accent-text">Simulation</span></h2>
+      <p class="section-intro light">Our AI model analyses temperature, humidity, cloud cover, and UV index to predict renewable energy availability in real time.</p>
+
+      <div class="weather-dashboard">
+        <div class="weather-left">
+          <div class="location-bar">
+            <span>📍</span>
+            <select id="citySelect">
+              <option value="chennai">Chennai</option>
+              <option value="coimbatore">Coimbatore</option>
+              <option value="madurai">Madurai</option>
+              <option value="trichy">Tiruchirappalli</option>
+              <option value="tirunelveli">Tirunelveli</option>
+              <option value="vellore">Vellore</option>
+            </select>
+            <button id="refreshWeather" class="btn-sm">Refresh AI Scan</button>
+          </div>
+
+          <div class="weather-card-main" id="weatherMain">
+            <div class="weather-icon-big" id="weatherIcon">☀️</div>
+            <div class="weather-temp" id="weatherTemp">34°C</div>
+            <div class="weather-desc" id="weatherDesc">Clear Sky — High Solar Potential</div>
+            <div class="weather-meta">
+              <span id="wHumidity">💧 Humidity: 68%</span>
+              <span id="wWind">💨 Wind: 18 km/h</span>
+              <span id="wUV">☀️ UV Index: 8</span>
+            </div>
+          </div>
+
+          <div class="ai-verdict" id="aiVerdict">
+            <div class="ai-label">🤖 AI Energy Verdict</div>
+            <div class="ai-text" id="aiText">Excellent solar harvesting conditions. Recommend activating all panels. Wind turbines at 70% capacity. Expected output: 4,200 kWh today.</div>
+          </div>
+        </div>
+
+        <div class="weather-right">
+          <h4>7-Day AI Weather Forecast</h4>
+          <div class="forecast-grid" id="forecastGrid"></div>
+        </div>
+      </div>
+
+      <div class="energy-meters">
+        <div class="meter-block">
+          <div class="meter-label">Solar Potential</div>
+          <div class="meter-bar"><div class="meter-fill solar-fill" id="solarMeter" style="width:0%"></div></div>
+          <div class="meter-val" id="solarVal">0%</div>
+        </div>
+        <div class="meter-block">
+          <div class="meter-label">Wind Potential</div>
+          <div class="meter-bar"><div class="meter-fill wind-fill" id="windMeter" style="width:0%"></div></div>
+          <div class="meter-val" id="windVal">0%</div>
+        </div>
+        <div class="meter-block">
+          <div class="meter-label">AI Confidence Score</div>
+          <div class="meter-bar"><div class="meter-fill conf-fill" id="confMeter" style="width:0%"></div></div>
+          <div class="meter-val" id="confVal">0%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLAR PREDICTION -->
+  <section id="solar" class="section light-section">
+    <div class="container">
+      <div class="section-label">03 — Solar AI</div>
+      <h2 class="section-title">AI Solar Energy<br />Prediction</h2>
+      <p class="section-intro">Our LSTM-based neural network predicts hourly solar output using historical irradiance data, cloud patterns, and panel degradation curves.</p>
+
+      <div class="chart-controls">
+        <button class="chart-btn active" data-period="daily">Daily</button>
+        <button class="chart-btn" data-period="weekly">Weekly</button>
+        <button class="chart-btn" data-period="monthly">Monthly</button>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h4>Solar Output Prediction (kWh)</h4>
+          <canvas id="solarChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4>Energy Source Distribution</h4>
+          <canvas id="sourceChart"></canvas>
+        </div>
+      </div>
+
+      <div class="solar-stats-row">
+        <div class="solar-stat">
+          <div class="ss-icon">🌅</div>
+          <div class="ss-label">Peak Generation</div>
+          <div class="ss-value">11 AM – 2 PM</div>
+        </div>
+        <div class="solar-stat">
+          <div class="ss-icon">📊</div>
+          <div class="ss-label">Today's AI Prediction</div>
+          <div class="ss-value" id="todayPred">4,320 kWh</div>
+        </div>
+        <div class="solar-stat">
+          <div class="ss-icon">🎯</div>
+          <div class="ss-label">Model Accuracy</div>
+          <div class="ss-value">94.3%</div>
+        </div>
+        <div class="solar-stat">
+          <div class="ss-icon">💡</div>
+          <div class="ss-label">Panel Efficiency</div>
+          <div class="ss-value">87.6%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMART RECOMMENDATIONS -->
+  <section id="recommendations" class="section dark-section">
+    <div class="container">
+      <div class="section-label accent">04 — Smart Tips</div>
+      <h2 class="section-title light">Smart Energy Usage<br /><span class="accent-text">Recommendations</span></h2>
+      <p class="section-intro light">AI analyses your usage patterns and delivers personalised efficiency tips that can cut energy bills by 20–40%.</p>
+
+      <div class="usage-dashboard">
+        <div class="usage-chart-box">
+          <h4 style="color:#aaff00;margin-bottom:1rem;">Monthly Usage by Appliance (kWh)</h4>
+          <canvas id="usageChart"></canvas>
+        </div>
+        <div class="tips-panel">
+          <div class="tip-item active">
+            <div class="tip-priority high">HIGH IMPACT</div>
+            <h5>🌡️ Smart AC Scheduling</h5>
+            <p>Set AC to 24°C (not 18°C). Each degree saves ~6% energy. AI schedules pre-cooling before peak tariff hours.</p>
+            <div class="tip-saving">Saves ₹480/month</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-priority medium">MEDIUM IMPACT</div>
+            <h5>🔌 Standby Power Elimination</h5>
+            <p>Smart plugs cut phantom load from TVs, chargers, and microwaves — typically 10% of your total bill.</p>
+            <div class="tip-saving">Saves ₹220/month</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-priority high">HIGH IMPACT</div>
+            <h5>☀️ Peak-Hour Solar Shift</h5>
+            <p>Run washing machines and dishwashers at 10 AM–1 PM to maximise solar self-consumption and skip grid tariffs.</p>
+            <div class="tip-saving">Saves ₹360/month</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-priority low">QUICK WIN</div>
+            <h5>💡 LED Retrofit Complete</h5>
+            <p>Replace all remaining incandescent bulbs. LEDs use 75% less energy and last 25× longer.</p>
+            <div class="tip-saving">Saves ₹150/month</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-priority medium">MEDIUM IMPACT</div>
+            <h5>🌀 Fan-First Cooling Strategy</h5>
+            <p>Ceiling fans use 30W vs AC's 1500W. AI recommends fans when outdoor temp &lt;30°C.</p>
+            <div class="tip-saving">Saves ₹310/month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILL CALCULATOR -->
+  <section id="calculator" class="section light-section">
+    <div class="container">
+      <div class="section-label">05 — Bill Calculator</div>
+      <h2 class="section-title">Tamil Nadu Electricity<br />Bill Calculator</h2>
+      <p class="section-intro">Accurate TANGEDCO slab-based calculation. First 100 units free for domestic consumers. Next 100 units at concessional rate.</p>
+
+      <div class="calc-wrapper">
+        <div class="calc-form">
+          <h4>Enter Consumption Details</h4>
+
+          <div class="form-group">
+            <label>Consumer Type</label>
+            <select id="consumerType">
+              <option value="domestic">Domestic (LT-1)</option>
+              <option value="commercial">Commercial (LT-2)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Units Consumed (kWh)</label>
+            <input type="number" id="unitsInput" placeholder="e.g. 350" min="0" max="10000" />
+          </div>
+
+          <div class="form-group">
+            <label>Previous Month Units</label>
+            <input type="number" id="prevUnits" placeholder="e.g. 290" min="0" max="10000" />
+          </div>
+
+          <div class="form-group">
+            <label>Meter Number (optional)</label>
+            <input type="text" id="meterNum" placeholder="e.g. TN1234567" />
+          </div>
+
+          <button class="btn-primary full-width" id="calcBtn">Calculate Bill</button>
+        </div>
+
+        <div class="calc-result" id="calcResult">
+          <div class="result-placeholder">
+            <div class="result-icon">🧾</div>
+            <p>Enter your units and click Calculate to see your detailed Tamil Nadu electricity bill breakdown.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slab-table-wrap">
+        <h4>TANGEDCO Domestic Slab Rates (2024)</h4>
+        <table class="slab-table">
+          <thead>
+            <tr><th>Units Range</th><th>Rate per Unit</th><th>Remarks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0 – 100 units</td><td>Free</td><td>First 100 units free for domestic</td></tr>
+            <tr><td>101 – 200 units</td><td>₹1.50/unit</td><td>Concessional slab</td></tr>
+            <tr><td>201 – 500 units</td><td>₹3.00/unit</td><td>Standard slab</td></tr>
+            <tr><td>501 – 1000 units</td><td>₹5.00/unit</td><td>Higher slab</td></tr>
+            <tr><td>Above 1000 units</td><td>₹7.00/unit</td><td>Peak slab</td></tr>
+          </tbody>
+        </table>
+        <p class="slab-note">* Fixed charges and duties apply additionally. Commercial rates differ. Data based on TANGEDCO 2024 tariff order.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARBON EMISSION -->
+  <section id="carbon" class="section dark-section">
+    <div class="container">
+      <div class="section-label accent">06 — Carbon</div>
+      <h2 class="section-title light">Carbon Emission<br /><span class="accent-text">Reduction</span></h2>
+      <p class="section-intro light">Track CO₂ savings achieved by switching from fossil fuels to our AI-managed renewable energy system.</p>
+
+      <div class="carbon-dashboard">
+        <div class="carbon-chart-box">
+          <h4 style="color:#aaff00;margin-bottom:1rem;">CO₂ Emission Comparison (tonnes/year)</h4>
+          <canvas id="carbonChart"></canvas>
+        </div>
+        <div class="carbon-metrics">
+          <div class="carbon-metric">
+            <div class="cm-icon">🌳</div>
+            <div class="cm-data">
+              <div class="cm-value counter" data-target="1240">0</div>
+              <div class="cm-label">Trees equivalent saved</div>
+            </div>
+          </div>
+          <div class="carbon-metric">
+            <div class="cm-icon">🚗</div>
+            <div class="cm-data">
+              <div class="cm-value counter" data-target="8600">0</div>
+              <div class="cm-label">km of car travel avoided</div>
+            </div>
+          </div>
+          <div class="carbon-metric">
+            <div class="cm-icon">♻️</div>
+            <div class="cm-data">
+              <div class="cm-value counter" data-target="42">0</div>
+              <div class="cm-label">tonnes CO₂ avoided/year</div>
+            </div>
+          </div>
+          <div class="carbon-metric">
+            <div class="cm-icon">💧</div>
+            <div class="cm-data">
+              <div class="cm-value counter" data-target="380000">0</div>
+              <div class="cm-label">litres of water conserved</div>
+            </div>
+          </div>
+
+          <div class="carbon-pledge">
+            <h5>🌍 Your Carbon Pledge</h5>
+            <p>Enter your daily kWh consumption to calculate your personal carbon footprint reduction:</p>
+            <div class="pledge-input-row">
+              <input type="number" id="pledgeKwh" placeholder="kWh/day" min="0" />
+              <button id="pledgeBtn" class="btn-sm">Calculate</button>
+            </div>
+            <div id="pledgeResult" class="pledge-result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-label accent">07 — Contact</div>
+      <h2 class="section-title light">Get In Touch</h2>
+      <p class="section-intro light">Have questions about this project? Reach out to the development team.</p>
+
+      <div class="contact-grid">
+        <div class="contact-form-box">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="contactName" placeholder="e.g. Arjun Kumar" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="contactEmail" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="contactSubject" placeholder="Project Inquiry" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="contactMsg" rows="5" placeholder="Your message here..."></textarea>
+          </div>
+          <button class="btn-primary full-width" id="sendBtn">Send Message</button>
+          <div id="contactFeedback" class="contact-feedback"></div>
+        </div>
+
+        <div class="contact-info-box">
+          <h4>Project Info</h4>
+          <div class="info-row"><span class="info-icon">🎓</span><div><strong>Institution</strong><br />Anna University / Your College Name</div></div>
+          <div class="info-row"><span class="info-icon">📚</span><div><strong>Department</strong><br />Electrical &amp; Electronics Engineering</div></div>
+          <div class="info-row"><span class="info-icon">🔬</span><div><strong>Project Type</strong><br />Final Year / Mini Project</div></div>
+          <div class="info-row"><span class="info-icon">📧</span><div><strong>Email</strong><br />project@energyai.in</div></div>
+          <div class="info-row"><span class="info-icon">🌐</span><div><strong>GitHub</strong><br />github.com/your-username/energy-ai</div></div>
+
+          <div class="tech-stack">
+            <h5>Tech Stack</h5>
+            <div class="tech-tags">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+              <span>Chart.js</span><span>AI/ML</span><span>GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">⚡ EcoAI<span class="accent-text">Energy</span></div>
+      <p>AI-Based Renewable &amp; Sustainable Energy Management System · College Project · Tamil Nadu, India</p>
+      <p class="footer-copy">© 2024 EcoAI Energy. Built with ♻️ &amp; ☀️ for a greener tomorrow.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
